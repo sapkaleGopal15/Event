@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base :: index(~{::#content}, ~{::title})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Jay Bhadra Event & Decoration</title>
+</head>
+<body>
+
+<div id="content">
+
+<!-- <header class="header-top">
+
+   
+    <div class="owner-box">
+        <img src="Images/vinit-image.jpg" alt="Owner">
+        <h4>Vinit Patil</h4>
+        <p>📞 9529374589</p>
+    </div>
+
+    <div class="header-title">
+        <h1>Jay Bhadra Event Management</h1>
+        <h2>& Decoration</h2>
+    </div>
+
+  
+    <div class="owner-box">
+        <img src="Images/vinit-image.jpg" alt="Owner">
+        <h4>Vinit Patil</h4>
+        <p>📞 9529374589</p>
+    </div>
+
+   
+    <div class="owner-box">
+        <img src="Images/event-logo.jpg" alt="Owner">
+        <h4>Chetan Mali</h4>
+        <p>📞 8830748327</p>
+    </div>
+</header> -->
+
+
+
+    <!-- HEADER SECTION -->
+<!-- <header class="header-top">
+
+    
+    <div class="logo-box">
+        <img src="Images/event-logo.jpg" alt="Logo">
+    </div>
+
+   
+    <div class="header-title">
+        <h1>Jay Bhadra Event Management</h1>
+        <h2>& Decoration</h2>
+        <h2>(Chopda)</h2>
+    </div>
+
+    
+    <div class="owners-box">
+
+        <div class="owner-box">
+            <img src="Images/vinit-image.jpg" alt="Owner">
+            <h4>Vinit Patil</h4>
+        </div>
+
+        <div class="owner-box">
+            <img src="Images/banner1.jpg" alt="Owner">
+            <h4>Chetan Mali</h4>
+        </div>
+
+    </div>
+
+</header>
+
+
+
+
+<nav class="navbar">
+    <a href="#">Home</a>
+    <a href="#">Services</a>
+    <a href="#">Gallery</a>
+    <a href="#">Videos</a>
+    <a href="#">Book Event</a>
+    <a href="#">Contact</a>
+</nav>
+ -->
+
+
+<!-- HEADER 
+<header class="top-header">
+    <div class="logo">Jay Bhadra Event & Decoration</div>
+    <div class="contact">
+        📞 9529374589 | 📞 7488050364
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Event Images</a>
+    <a href="videos.html">Event Videos</a>
+    <a href="booking.html">Book Event</a>
+</nav> -->
+
+<!-- SLIDER -->
+<section class="slider">
+    <img src="Images/car-decorate1.jpg" class="slide active">
+    <img src="Images/birthday1.jpg" class="slide">
+    <img src="Images/bright-to-be.jpg" class="slide">
+</section>
+
+<!-- PROJECTS -->
+<!-- <section class="projects">
+    <h2>Our Services</h2>
+    <ul>
+        <li>🎉 Birthday Decoration</li>
+        <li>💍 Engagement Decoration</li>
+        <li>👰 Wedding Decoration</li>
+        <li>🎊 All Event Decorations</li>
+    </ul>
+</section> -->
+
+<!-- ===== Services Section ===== -->
+<section class="services">
+
+    <h2 class="section-title">Our Services</h2>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="icon">🎉</div>
+            <h3>Birthday Decoration</h3>
+            <p>Creative themes and balloon setups to make birthdays memorable.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">👰</div>
+            <h3>Wedding Decoration</h3>
+            <p>Luxury stage, floral designs and complete wedding setup.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="icon">🎊</div>
+            <h3>All Event Decorations</h3>
+            <p>Corporate events, parties and custom decoration solutions.</p>
+        </div>
+
+    </div>
+    <a th:href="@{/services}" class="btn">View More Services</a>
+</section>
+
+
+
+
+
+<!-- ===== Videos Section ===== -->
+<section class="videos">
+
+    <h2 class="video-title">Event Videos</h2>
+
+    <div class="video-container">
+
+        <video id="bgVideo" autoplay loop muted playsinline>
+            <source src="Videos/VID_0_20251107133902.mp4" type="video/mp4">
+        </video>
+
+        <!-- Overlay -->
+        <div class="video-overlay"></div>
+
+        <!-- Controls -->
+        <div class="video-controls">
+            <button id="playPauseBtn">⏸ Pause</button>
+            <button id="muteBtn">🔊 Unmute</button>
+        </div>
+
+    </div>
+    <a th:href="@{/videos}" class="btn">View More Videos</a>
+</section>
+
+<!-- ===== Gallery Section ===== -->
+<section class="gallery">
+    <h2 class="gallery-title">Event Images</h2>
+
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="Images/car-decorate2.jpg" alt="">
+        </div>
+        <div class="gallery-item">
+            <img src="Images/birthday2.jpg" alt="">
+        </div>
+        <div class="gallery-item">
+            <img src="Images/bright-to-be.jpg" alt="">
+        </div>
+        <div class="gallery-item">
+            <img src="Images/IMG-20260102-WA0045.jpg" alt="">
+        </div>
+        <div class="gallery-item">
+            <img src="Images/car-decorate1.jpg" alt="">
+        </div>
+        <div class="gallery-item">
+            <img src="Images/IMG-20260102-WA0044.jpg" alt="">
+        </div>
+    </div>
+
+    <a th:href="@{/gallery}" class="btn">View Full Gallery</a>
+</section>
+
+<!-- ===== Lightbox ===== -->
+<div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
+    <img class="lightbox-img" id="lightbox-img">
+</div>
+
+<script>
+
+    let slides = document.querySelectorAll(".slide");
+    let index = 0;
+
+    function showSlide() {
+        slides.forEach(slide => slide.classList.remove("active"));
+
+        slides[index].classList.add("active");
+
+        index++;
+
+        if (index >= slides.length) {
+            index = 0;
+        }
+    }
+
+    setInterval(showSlide, 3000); // 3 seconds
+
+
+    /* Ripple Effect */
+document.querySelectorAll(".service-card").forEach(card => {
+    card.addEventListener("click", function(e){
+        const circle = document.createElement("span");
+        circle.classList.add("ripple");
+
+        const rect = this.getBoundingClientRect();
+        circle.style.left = e.clientX - rect.left + "px";
+        circle.style.top = e.clientY - rect.top + "px";
+
+        this.appendChild(circle);
+
+        setTimeout(()=> circle.remove(),600);
+    });
+});
+
+
+
+
+/* ===== Lightbox Script ===== */
+const images = document.querySelectorAll('.gallery-item img');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const closeBtn = document.querySelector('.close');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+    });
+});
+
+closeBtn.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+});
+
+lightbox.addEventListener('click', (e) => {
+    if(e.target !== lightboxImg){
+        lightbox.style.display = 'none';
+    }
+});
+
+
+const video = document.getElementById("bgVideo");
+const playPauseBtn = document.getElementById("playPauseBtn");
+const muteBtn = document.getElementById("muteBtn");
+
+/* Play Pause */
+playPauseBtn.addEventListener("click", () => {
+    if(video.paused){
+        video.play();
+        playPauseBtn.textContent = "⏸ Pause";
+    } else {
+        video.pause();
+        playPauseBtn.textContent = "▶ Play";
+    }
+});
+
+/* Mute Toggle */
+muteBtn.addEventListener("click", () => {
+    video.muted = !video.muted;
+    muteBtn.textContent = video.muted ? "🔊 Unmute" : "🔇 Mute";
+});
+
+
+</script>
+
+
+    <!--
+    
+
+<div class="video-container">
+
+    <video id="bgVideo" autoplay muted loop playsinline>
+        <source src="Videos/lv_0_20251107133902.mp4" type="video/mp4">
+    </video>
+
+    <button id="unmuteBtn">🔊</button>
+
+</div>
+    
+    
+let video = document.getElementById("bgVideo");
+let btn = document.getElementById("unmuteBtn");
+
+btn.addEventListener("click", () => {
+
+video.muted = false;
+video.volume = 1;
+
+btn.style.display = "none"; // click केल्यावर hide
+
+});
+
+
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px; /* optional */
+}
+
+#bgVideo {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+#unmuteBtn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border: none;
+
+    padding: 6px 10px;
+    border-radius: 50%;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    z-index: 10;
+}
+
+#unmuteBtn:hover {
+    background: rgba(0,0,0,0.8);
+}
+
+    
+    -->
+
+
+    <style>
+		body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    background: #222;
+    color: white;
+}
+
+.navbar {
+    background: #b30000;
+    margin-top: 0;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+.slider {
+    width: 100%;
+    height: 400px;
+    position: relative;
+    overflow: hidden;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+
+.projects, .videos, .gallery {
+    padding: 30px;
+    text-align: center;
+}
+
+/* ===== Section ===== */
+.services {
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #f5f7fa, #e4ecff);
+    text-align: center;
+}
+
+.section-title {
+    font-size: 34px;
+    margin-bottom: 40px;
+    font-weight: 700;
+    color: #222;
+}
+
+/* ===== Grid ===== */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* ===== Card ===== */
+.service-card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    transition: 0.4s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hover Animation */
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* Icon */
+.icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+/* Title */
+.service-card h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+/* Text */
+.service-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Glow Effect */
+.service-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent, rgba(0,123,255,0.1));
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+/* ===== Mobile ===== */
+@media(max-width:768px){
+    .section-title {
+        font-size: 26px;
+    }
+}
+
+/* ===== Section ===== */
+.videos {
+    padding: 60px 20px;
+    background: #f4f4f4;
+    text-align: center;
+}
+
+/* Title Gradient */
+.video-title {
+    font-size: 34px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    background: linear-gradient(45deg, #00c6ff, #007bff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+/* ===== Video Container ===== */
+.video-container {
+    position: relative;
+    max-width: 1000px;
+    margin: auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* Video */
+video {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+
+/* Overlay */
+.video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+}
+
+/* Controls */
+.video-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+}
+
+/* Buttons */
+.video-controls button {
+    padding: 10px 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.video-controls button:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+}
+
+/* ===== Mobile ===== */
+@media(max-width:768px){
+
+    video {
+        height: 280px;
+    }
+
+    .video-title {
+        font-size: 26px;
+    }
+
+    .video-controls {
+        flex-direction: column;
+        bottom: 10px;
+    }
+}
+
+/* ===== Section ===== */
+.gallery {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f9fafc;
+}
+
+.gallery-title {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #222;
+    font-weight: 700;
+}
+
+/* ===== Grid ===== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* ===== Item ===== */
+.gallery-item {
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+    position: relative;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+/* Hover Effect */
+.gallery-item:hover img {
+    transform: scale(1.1);
+    filter: brightness(80%);
+}
+
+/* Overlay Glow */
+.gallery-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 15px;
+    box-shadow: inset 0 0 0 0 rgba(0,0,0,0.4);
+    transition: 0.4s;
+}
+
+.gallery-item:hover::after {
+    box-shadow: inset 0 0 80px rgba(0,0,0,0.4);
+}
+
+/* ===== Button ===== */
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    background: linear-gradient(45deg, #007bff, #00c6ff);
+    transition: 0.4s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* ===== Lightbox ===== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.lightbox-img {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 10px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* ===== Mobile ===== */
+@media(max-width:768px){
+    .gallery-title {
+        font-size: 26px;
+    }
+}
+
+footer {
+    background: #222;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+/* HEADER TOP */
+.header-top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+    padding-bottom: 0;
+    justify-content: space-between;
+    background: #ffffff;
+}
+
+/* OWNER BOX */
+.owner-box {
+    text-align: center;
+    margin-right: 10px;
+}
+
+.owner-box img {
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    border: 2px solid #b30000;
+}
+
+.owner-box h4 {
+    font-size: 16px;
+    margin: 1px;
+}
+
+.owner-box p {
+    margin: 0;
+    font-size: 14px;
+    color: #444;
+    
+}
+
+/* CENTER TITLE */
+.header-title {
+    text-align: center;
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: 32px;
+    color: #b30000;
+}
+
+.header-title h2 {
+    margin: 0;
+    font-size: 22px;
+    color: #000;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #b30000;
+    margin-top: 0;
+    padding: 12px;
+    text-align: center;
+}
+
+.navbar a {
+    color: white;
+    
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .header-top {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar a {
+        display: inline-block;
+        margin: 8px;
+    }
+}
+
+/* LOGO BOX */
+.logo-box img{
+    display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+
+/* OWNERS RIGHT */
+.owners-box{
+    display: flex;
+    gap: 5px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px){
+
+    .owners-box{
+        flex-direction: row;
+        justify-content: center;
+    }
+
+}
+
+/* Ripple */
+.ripple {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgba(0,123,255,0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: ripple 0.6s linear;
+}
+
+@keyframes ripple {
+    from { transform: scale(0); opacity: 1; }
+    to { transform: scale(3); opacity: 0; }
+}
+
+
+	</style>
+
+    </div>
+</body>
+</html>

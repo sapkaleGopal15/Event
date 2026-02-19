@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{base :: index(~{::#content}, ~{::title})}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Jay Bhadra Event</title>
+</head>
+
+<body>
+
+<div id="content">
+<!-- ✅ Success Message -->
+    <div th:if="${successMsg}"
+        class="toast success"
+        th:text="${successMsg}">
+    </div>
+
+    <!-- ❌ Error Message -->
+    <div th:if="${errorMsg}"
+        class="toast error"
+        th:text="${errorMsg}">
+    </div>
+<section class="contact-section">
+
+    <!-- LEFT SIDE -->
+    <div class="contact-info">
+        <h2>Get In Touch</h2>
+
+        <p><strong>📍 Address:</strong><br>
+        Bhai Kotwal Road,<br>
+        Shinde Wada, Chopda,<br>
+        Jalgaon, Maharashtra, India</p>
+
+        <p><strong>📞 Phone:</strong><br>
+        <strong>Vinit Patil</strong><br>
+        9529374589 <a href="tel:9529374589" class="call-btn">📲</a><br>
+        <strong>Chetan Mali</strong><br>
+        8830748327 <a href="tel:8830748327" class="call-btn">📲</a></p>
+
+        <p><strong>📧 Email:</strong><br>
+        <a href="mail:jaybhadraevents@gmail.com" class="call-btn">jaybhadraevents@gmail.com</a></p>
+
+        <a href="https://wa.me/919529374589" class="whatsapp-btn" target="_blank">
+            💬 Chat on WhatsApp
+        </a>
+    </div>
+
+    <!-- RIGHT SIDE FORM -->
+    <div class="contact-form">
+        <h2>Send Message</h2>
+
+        <form th:action="@{/save-message}" th:object="${messages}" method="post" novalidate>
+        
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" th:field="*{name}" placeholder="Enter your name" required>
+                <p class="hasErrors" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="number" th:field="*{contact}" minlength="10" maxlength="10" placeholder="Enter mobile number" required>
+                <p class="hasErrors" th:if="${#fields.hasErrors('contact')}" th:errors="*{contact}"></p>
+            </div>
+
+            <div class="form-group">
+                <label>Message</label>
+                <textarea placeholder="Write your message..." th:field="*{message}" required></textarea>
+                <p class="hasErrors" th:if="${#fields.hasErrors('message')}" th:errors="*{message}"></p>
+            </div>
+
+            <button type="submit" class="btn">Send Message</button>
+
+        </form> 
+    </div>
+
+</section>
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+.toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            animation: fade 3s forwards;
+        }
+
+        .success {
+            background: green;
+        }
+
+        .error {
+            background: red;
+        }
+
+        @keyframes fade {
+            0% {opacity:1;}
+            80% {opacity:1;}
+            100% {opacity:0;}
+        }
+
+/* has errors */
+.hasErrors{
+    color: red;
+    padding: 2px;
+    font-size: small;
+}
+
+/* CONTACT SECTION */
+.contact-section{
+    width:90%;
+    max-width:1100px;
+    margin:50px auto;
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+/* contact button call */
+.call-btn{
+    display:inline-block;
+    margin-top:0px;
+    padding:0px 5px;
+    background:none;
+    text-decoration:none;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+/* LEFT INFO */
+.contact-info{
+    flex:1;
+    min-width:280px;
+}
+
+.contact-info h2{
+    margin-bottom:20px;
+    color:#b30000;
+}
+
+.contact-info p{
+    margin-bottom:15px;
+    color:#444;
+    line-height:1.6;
+}
+
+/* RIGHT FORM */
+.contact-form{
+    flex:1;
+    min-width:280px;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.contact-form h2{
+    margin-bottom:20px;
+    color:#b30000;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:14px;
+}
+
+.form-group textarea{
+    resize:none;
+    height:100px;
+}
+
+/* BUTTON */
+.btn{
+    display:block;
+    width:100%;
+    padding:12px;
+    background:#b30000;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#800000;
+}
+
+/* WHATSAPP BUTTON */
+.whatsapp-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 20px;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+.whatsapp-btn:hover{
+    background:#1ebe5d;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .contact-section{
+        flex-direction:column;
+    }
+}
+
+</style>
+</div>
+</body>
+</html>

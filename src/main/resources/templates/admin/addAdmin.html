@@ -1,0 +1,273 @@
+
+
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{base :: index(~{::#content}, ~{::title})}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - Event Management</title>
+
+
+</head>
+<body>
+<div id="content">
+
+    <!-- ✅ Success Message -->
+    <div th:if="${successMsg}"
+        class="toast success"
+        th:text="${successMsg}">
+    </div>
+
+    <!-- ❌ Error Message -->
+    <div th:if="${errorMsg}"
+        class="toast error"
+        th:text="${errorMsg}">
+    </div>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Admin Panel</h2>
+        <a th:href="@{/admin/profile}">📧 Profile</a>
+        <a th:href="@{/admin/}">📋 View Bookings</a>
+        <a th:href="@{/admin/messages}">💬 Messages</a>
+        <a th:href="@{/admin/register}">➕ Add Admin</a>
+        <a th:href="@{/logout}">🚪 Logout</a>
+    </div>
+
+    <!-- Main Content -->
+     <div class="main">
+    <div class="card">
+    <h2>Add New Admin</h2>
+    <form th:action="@{/admin/do-register}" th:object="${addAdmin}" method="post" novalidate>
+        <div class="inputBox">
+            <label>Full Name</label>
+            <input type="text" th:field="*{name}" placeholder="Enter name">
+            <p class="hasErrors" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+        </div>
+
+        <div class="inputBox">
+            <label>Email</label>
+            <input type="email" th:field="*{email}" placeholder="Enter email">
+            <p class="hasErrors" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+        </div>
+
+        <div class="inputBox">
+            <label>Mobile Number</label>
+            <input type="number" th:field="*{contact}" placeholder="Enter mobile number">
+            <p class="hasErrors" th:if="${#fields.hasErrors('contact')}" th:errors="*{contact}"></p>
+        </div>
+        
+
+        <div class="inputBox">
+            <label>Password</label>
+            <input type="password" th:field="*{password}" placeholder="Enter password">
+            <p class="hasErrors" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+        </div>
+        
+
+        <div class="inputBox">
+            <label>Confirm Password</label>
+            <input type="password" th:field="*{confirmPassword}" placeholder="Enter confirm password">
+            <p class="hasErrors" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></p>
+        </div>
+        
+
+        <button type="submit" class="btn">Submit</button>
+    </form>
+</div>
+</div>
+</div>
+
+<style>
+
+    /* has errors */
+.hasErrors{
+    color: red;
+    padding: 0px 2px;
+    font-size: small;
+}
+
+
+    .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            animation: fade 3s forwards;
+        }
+
+        .success {
+            background: green;
+            font-weight: bold;
+        }
+
+        .error {
+            background: red;
+            font-weight: bold;
+        }
+
+        @keyframes fade {
+            0% {opacity:1;}
+            80% {opacity:1;}
+            100% {opacity:0;}
+        }
+
+
+body{
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background:white;
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Layout */
+.dashboard{
+    display:flex;
+    min-height:100vh;
+}
+
+/* Sidebar */
+.sidebar{
+    display: block;
+    width:180px;
+    background:white;
+    padding:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.4);
+    margin-bottom: 10px;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#b30000;
+}
+
+.sidebar a{
+    display:block;
+    color:black;
+    text-decoration:none;
+    padding:10px;
+    margin:10px 0;
+    border-radius:6px;
+    transition:0.3s;
+    font-weight: 700;
+}
+
+.sidebar a:hover{
+    background: #b30000;
+    color: white;
+}
+
+/* Main Content */
+.main{
+    flex:1;
+    padding:40px;
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Cards */
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.4);
+    width: 90%;
+    overflow-x: auto;
+}
+
+
+
+
+
+.main h2{
+    text-align:center;
+    margin-bottom:25px;
+    color: #b30000;
+}
+
+.inputBox{
+    margin-bottom:18px;
+    display:flex;
+    flex-direction:column;
+}
+
+.inputBox label{
+    margin-bottom:6px;
+    font-weight:600;
+    color:#333;
+}
+
+.inputBox input{
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    outline:none;
+    transition:0.3s;
+    font-size:14px;
+    margin-bottom: 0;
+}
+
+.inputBox input:focus{
+    border-color:#2a5298;
+    box-shadow:0 0 6px rgba(42,82,152,0.3);
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background: #b30000;
+    color:#fff;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    opacity:0.9;
+    transform:translateY(-2px);
+}
+
+/* Mobile Responsive */
+@media(max-width:480px){
+    .main{
+        padding:20px;
+    }
+
+    .main h2{
+        font-size:20px;
+    }
+
+    .btn{
+        font-size:14px;
+    }
+}
+
+
+/* Responsive */
+@media(max-width:768px){
+    .dashboard{
+        flex-direction:column;
+    }
+    .sidebar{
+        width:100%;
+        text-align:center;
+    }
+}
+</style>
+
+</div>
+</body>
+</html>

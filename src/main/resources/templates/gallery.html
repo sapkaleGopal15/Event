@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" 
+    xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{base :: index(~{::#content}, ~{::title})}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Gallery | Jay Bhadra Event</title>
+
+</head>
+
+<body>
+
+<div id="content">
+
+<!-- <section class="gallery-section">
+
+    <h2>Event Gallery</h2>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="Images/birthday1.jpg" alt="Birthday Event">
+            <div class="overlay">Birthday Decoration</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="Images/IMG-20260102-WA0044.jpg" alt="Engagement Event">
+            <div class="overlay">Engagement Setup</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="Images/wedding1.jpg" alt="Wedding Event">
+            <div class="overlay">Wedding Decoration</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="Images/car-decorate1.jpg" alt="Car Decoration">
+            <div class="overlay">Car Decoration</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="Images/anniversary1.jpg" alt="Anniversary">
+            <div class="overlay">Anniversary Celebration</div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="Images/flower1.jpg" alt="Flower Decoration">
+            <div class="overlay">Flower Decoration</div>
+        </div>
+
+    </div>
+
+</section> -->
+
+
+<!-- ===== Gallery Section ===== -->
+<section class="gallery-section">
+
+    <h2 class="gallery-title">Event Gallery</h2>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="birthday">Birthday</button>
+        <button data-filter="engagement">Engagement</button>
+        <button data-filter="wedding">Wedding</button>
+        <button data-filter="decoration">Decoration</button>
+    </div>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item birthday">
+            <img src="Images/birthday1.jpg" loading="lazy">
+            <div class="overlay">Birthday Decoration</div>
+        </div>
+
+        <div class="gallery-item engagement">
+            <img src="Images/IMG-20260102-WA0044.jpg" loading="lazy">
+            <div class="overlay">Engagement Setup</div>
+        </div>
+
+        <div class="gallery-item decoration">
+            <img src="Images/bright-to-be.jpg" loading="lazy">
+            <div class="overlay">Bright Decoration</div>
+        </div>
+
+        <div class="gallery-item decoration">
+            <img src="Images/car-decorate1.jpg" loading="lazy">
+            <div class="overlay">Car Decoration</div>
+        </div>
+
+        <div class="gallery-item birthday">
+            <img src="Images/IMG-20260102-WA0045.jpg" loading="lazy">
+            <div class="overlay">Birthday Decoration</div>
+        </div>
+
+        <div class="gallery-item decoration">
+            <img src="Images/car-decorate2.jpg" loading="lazy">
+            <div class="overlay">Car Decoration</div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
+    <img id="lightbox-img">
+</div>
+
+
+<script>
+
+/* ===== Filter ===== */
+const filterBtns = document.querySelectorAll(".filter-buttons button");
+const items = document.querySelectorAll(".gallery-item");
+
+filterBtns.forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+        document.querySelector(".active").classList.remove("active");
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+
+        items.forEach(item=>{
+            item.style.display =
+            filter === "all" || item.classList.contains(filter)
+            ? "block" : "none";
+        });
+    });
+});
+
+/* ===== Lightbox ===== */
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+
+items.forEach(item=>{
+    item.addEventListener("click", ()=>{
+        lightbox.style.display="flex";
+        lightboxImg.src = item.querySelector("img").src;
+    });
+});
+
+document.querySelector(".close").onclick = ()=>{
+    lightbox.style.display="none";
+};
+
+lightbox.onclick = (e)=>{
+    if(e.target !== lightboxImg){
+        lightbox.style.display="none";
+    }
+};
+</script>
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background: #f4f4f4;;
+}
+
+/* ===== Section ===== */
+.gallery-section {
+    padding: 60px 20px;
+    background: #f9fbff;
+    text-align: center;
+}
+
+.gallery-title {
+    font-size: 34px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* ===== Filters ===== */
+.filter-buttons {
+    margin-bottom: 30px;
+}
+
+.filter-buttons button {
+    margin: 5px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    background: rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover {
+    background: linear-gradient(45deg,#007bff,#00c6ff);
+    color: white;
+}
+
+/* ===== Grid ===== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 20px;
+}
+
+/* ===== Item ===== */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Overlay */
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: 600;
+    background: rgba(0,0,0,0.5);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+/* ===== Lightbox ===== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 10px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
+}
+
+/* ===== Mobile ===== */
+@media(max-width:768px){
+    .gallery-title {
+        font-size: 26px;
+    }
+    .gallery-item img {
+        height: 200px;
+    }
+}
+
+/* MASONRY GRID */
+/* .gallery{
+    column-count:3;
+    column-gap:15px;
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.gallery-item{
+    break-inside:avoid;
+    margin-bottom:15px;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:8px;
+    transition:0.4s;
+}
+
+.gallery-item:hover img{
+    transform:scale(1.05);
+}
+
+
+.lightbox{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.lightbox img{
+    max-width:90%;
+    max-height:90%;
+}
+
+
+.slideshow{
+    width:100%;
+    height:400px;
+    overflow:hidden;
+    position:relative;
+}
+
+.slideshow img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    position:absolute;
+    opacity:0;
+    transition:1s;
+}
+
+.slideshow img.active{
+    opacity:1;
+}
+
+
+@media(max-width:900px){
+    .gallery{
+        column-count:2;
+    }
+}
+
+@media(max-width:600px){
+    .gallery{
+        column-count:1;
+    }
+}*/
+
+</style>
+</div>
+</body>
+</html>

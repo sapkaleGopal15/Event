@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" 
+    xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{base :: index(~{::#content}, ~{::title})}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="content">
+
+      <section class="video-section">
+
+    <h2 class="section-title">Our Event Videos</h2>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="birthday">Birthday</button>
+        <button data-filter="wedding">Wedding</button>
+        <button data-filter="engagement">Engagement</button>
+    </div>
+
+    <div class="video-grid">
+
+        <!-- Card -->
+        <div class="video-card wedding">
+            <div class="video-wrapper">
+                <video src="Videos/VID_0_20251116195941.mp4"></video>
+                <div class="play-overlay">▶</div>
+            </div>
+            <h3>Wedding Decoration</h3>
+        </div>
+
+        <div class="video-card babyWelcome">
+            <div class="video-wrapper">
+                <video src="Videos/VID_0_20251024222539.mp4"></video>
+                <div class="play-overlay">▶</div>
+            </div>
+            <h3>Baby welcome Decoration</h3>
+        </div>
+
+        <div class="video-card birthday">
+            <div class="video-wrapper">
+                <!-- <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID"></iframe> -->
+                 <video src="Videos/VID_0_20251114164614.mp4"></video>
+                <div class="play-overlay">▶</div>
+            </div>
+            <h3>Birthday Decoration</h3>
+        </div>
+
+        <div class="video-card babyWelcome">
+            <div class="video-wrapper">
+                <video src="Videos/VID_0_20251209160727.mp4"></video>
+                <div class="play-overlay">▶</div>
+            </div>
+            <h3>Baby welcome Decoration</h3>
+        </div>
+
+        <div class="video-card engagement">
+            <div class="video-wrapper">
+                <video src="Videos/VID-20260124-WA0011.mp4"></video>
+                <div class="play-overlay">▶</div>
+            </div>
+            <h3>Engagement Decoration</h3>
+        </div>
+
+        <div class="video-card babyWelcome">
+            <div class="video-wrapper">
+                <video src="Videos/VID-20251125-WA0002.mp4"></video>
+                <div class="play-overlay">▶</div>
+            </div>
+            <h3>Baby Welcome Decoration</h3>
+        </div>
+
+        <div class="video-card birthday">
+            <div class="video-wrapper">
+                <video src="Videos/VID_0_20250928233741.mp4"></video>
+                <div class="play-overlay">▶</div>
+            </div>
+            <h3>Birthday Decoration</h3>
+        </div> 
+
+        <div class="video-card babyWelcome">
+            <div class="video-wrapper">
+                <video src="Videos/VID_0_20250930134117.mp4"></video>
+                <div class="play-overlay">▶</div>
+            </div>
+            <h3>Baby Welcome Decoration</h3>
+        </div>
+
+        <div class="video-card babyShower">
+            <div class="video-wrapper">
+                <video src="Videos/VID-20250921-WA0003.mp4"></video>
+                <div class="play-overlay">▶</div>
+            </div>
+            <h3>Baby Shower Decoration</h3>
+        </div>
+
+        <div class="video-card vitthalRukhmini">
+            <div class="video-wrapper">
+                <video src="Videos/VID-20260126-WA0027.mp4"></video>
+                <div class="play-overlay">▶</div>
+            </div>
+            <h3>Vitthal Rukhmini Decoration</h3>
+        </div>
+
+        <div class="video-card wedding">
+            <div class="video-wrapper">
+                <video src="Videos/VID-20260126-WA0124.mp4"></video>
+                <div class="play-overlay">▶</div>
+            </div>
+            <h3>Wedding Decoration</h3>
+        </div>
+
+        <div class="video-card wedding">
+            <div class="video-wrapper">
+                <video src="Videos/VID-20260209-WA0011.mp4"></video>
+                <div class="play-overlay">▶</div>
+            </div>
+            <h3>Wedding Decoration</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Modal -->
+<div class="video-modal" id="videoModal">
+    <span class="close">&times;</span>
+    <div class="modal-content"></div>
+</div>
+
+<style>
+
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background: #f4f4f4;;
+}
+
+ /* ===== Section ===== */
+.video-section{
+    padding:60px 20px;
+    background:linear-gradient(135deg,#f4f4f4,#f4f4f4);
+    color:black;
+    text-align:center;
+}
+
+.section-title{
+    font-size:34px;
+    margin-bottom:20px;
+    background:linear-gradient(45deg,#00c6ff,#007bff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+/* Filters */
+.filter-buttons{
+    margin-bottom:30px;
+}
+
+.filter-buttons button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    margin:5px;
+    cursor:pointer;
+    background: rgba(0,0,0,0.05);
+    color:black;
+    transition:0.3s;
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover{
+    background:linear-gradient(45deg,#007bff,#00c6ff);
+}
+
+/* Grid */
+.video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* Card */
+.video-card{
+    background:rgba(255,255,255,0.05);
+    padding:15px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    transition:0.4s;
+    cursor:pointer;
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+.video-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* Wrapper */
+.video-wrapper{
+    position:relative;
+}
+
+.video-wrapper video,
+.video-wrapper iframe{
+    width:100%;
+    height:220px;
+    border-radius:10px;
+}
+
+/* Play Overlay */
+.play-overlay{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:40px;
+    background:rgba(0,0,0,0.4);
+    border-radius:10px;
+    opacity:0;
+    transition:0.3s;
+}
+
+.video-wrapper:hover .play-overlay{
+    opacity:1;
+}
+
+.video-card h3{
+    margin-top:10px;
+}
+
+/* Modal */
+.video-modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.modal-content video,
+.modal-content iframe{
+    width:80vw;
+    height:70vh;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:35px;
+    color:white;
+    cursor:pointer;
+}
+
+/* Mobile */
+@media(max-width:768px){
+    .modal-content video,
+    .modal-content iframe{
+        width:95vw;
+        height:40vh;
+    }
+    .section-title{
+        font-size:26px;
+    }
+}
+
+</style>
+
+<script>
+    /* ===== Filter ===== */
+const filterBtns = document.querySelectorAll(".filter-buttons button");
+const cards = document.querySelectorAll(".video-card");
+
+filterBtns.forEach(btn=>{
+    btn.onclick = ()=>{
+        document.querySelector(".active").classList.remove("active");
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+
+        cards.forEach(card=>{
+            card.style.display =
+            filter === "all" || card.classList.contains(filter)
+            ? "block" : "none";
+        });
+    };
+});
+
+/* ===== Modal ===== */
+const modal = document.getElementById("videoModal");
+const modalContent = document.querySelector(".modal-content");
+const closeBtn = document.querySelector(".close");
+
+cards.forEach(card=>{
+    card.onclick = ()=>{
+        modal.style.display="flex";
+
+        const video = card.querySelector("video, iframe").cloneNode(true);
+
+        if(video.tagName === "VIDEO"){
+            video.setAttribute("controls","true");
+            video.setAttribute("autoplay","true");
+        }
+
+        modalContent.innerHTML="";
+        modalContent.appendChild(video);
+    };
+});
+
+closeBtn.onclick = ()=>{
+    modal.style.display="none";
+    modalContent.innerHTML="";
+};
+
+modal.onclick = (e)=>{
+    if(e.target === modal){
+        modal.style.display="none";
+        modalContent.innerHTML="";
+    }
+};
+</script>
+
+    </div>
+</body>
+</html>

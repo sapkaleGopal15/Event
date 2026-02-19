@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{base :: index(~{::#content}, ~{::title})}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Event | Jay Bhadra Event</title>
+
+
+</head>
+
+<body>
+
+    <div id="content"> 
+    
+<section class="booking-section">
+    <!-- ✅ Success Message -->
+    <div th:if="${successMsg}"
+        class="toast success"
+        th:text="${successMsg}">
+    </div>
+
+    <!-- ❌ Error Message -->
+    <div th:if="${errorMsg}"
+        class="toast error"
+        th:text="${errorMsg}">
+    </div>
+
+    <h2>Event Booking Form</h2>
+
+    <form th:action="@{/booking}" th:object="${booking}" method="post" novalidate>
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your name" th:field="*{name}" required>
+            <p class="hasErrors" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+        </div>
+        
+
+        <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="number" placeholder="Enter mobile number" th:field="*{contact}" required>
+            <p class="hasErrors" th:if="${#fields.hasErrors('contact')}" th:errors="*{contact}"></p>
+        </div>
+        
+
+        <div class="form-group">
+            <label>Event Type</label>
+            <select required th:field="*{eventType}">
+                <option value="">Select Event</option>
+                <option value="Birthday">Birthday</option>
+                <option value="Engagement">Engagement</option>
+                <option value="Wedding">Wedding</option>
+                <option value="Anniversary">Anniversary</option>
+                <option value="Car Decoration">Car Decoration</option>
+                <option value="Baby Welcome">Baby Welcome</option>
+                <option value="Other">Other</option>
+            </select>
+            <p class="hasErrors" th:if="${#fields.hasErrors('eventType')}" th:errors="*{eventType}"></p>
+        </div>
+
+        <th:block th:if="${Other == 'Other'}">
+            <div class="form-group">
+                <label>Event Type</label>
+                <input type="text" placeholder="Enter other event type" th:field="*{otherEventType}" required>
+                <p class="hasErrors" th:if="${#fields.hasErrors('otherEventType')}" th:errors="*{otherEventType}"></p>
+            </div>
+        </th:block>
+
+        <div class="form-group">
+            <label>Event Date</label>
+            <input type="date" id="myDate" th:field="*{date}" required>
+            <p class="hasErrors" th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>Event Day's</label>
+            <select required th:field="*{days}">
+                <option value="">Select Day's</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">Above 5</option>
+            </select>
+            <p class="hasErrors" th:if="${#fields.hasErrors('days')}" th:errors="*{days}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>Event Location</label>
+            <input type="text" placeholder="Enter event location" th:field="*{location}" required>
+            <p class="hasErrors" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>Additional Details</label>
+            <textarea th:field="*{additional}" placeholder="Write your requirements..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">Book Now</button>
+
+    </form>
+
+</section>
+
+<script>
+document.getElementById("myDate").addEventListener("click", function() {
+    this.showPicker();
+});
+</script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f4f4;
+}
+
+.toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            animation: fade 3s forwards;
+        }
+
+        .success {
+            background: green;
+        }
+
+        .error {
+            background: red;
+        }
+
+        @keyframes fade {
+            0% {opacity:1;}
+            80% {opacity:1;}
+            100% {opacity:0;}
+        }
+
+/* BOOKING SECTION */
+.booking-section{
+    width:90%;
+    max-width:800px;
+    margin:40px auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.booking-section h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#b30000;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:14px;
+}
+
+.form-group textarea{
+    resize:none;
+    height:100px;
+}
+
+/* BUTTON */
+.btn{
+    display:block;
+    width:100%;
+    padding:12px;
+    background:#b30000;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#800000;
+}
+
+/* has errors */
+.hasErrors{
+    color: red;
+    padding: 2px;
+    font-size: small;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .booking-section{
+        padding:20px;
+    }
+}
+
+</style>
+
+
+</div>
+</body>
+</html>

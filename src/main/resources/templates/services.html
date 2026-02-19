@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" 
+    xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{base :: index(~{::#content}, ~{::title})}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services | Jay Bhadra Event</title>
+
+
+</head>
+
+<body>
+
+<div id="content">
+
+<section class="services-section">
+
+    <h2>Our Event Services</h2>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+            <div class="service-icon">🎉</div>
+            <h3>Birthday Decoration</h3>
+            <p>Creative birthday theme decorations including balloon setup, stage design, lighting and customized arrangements.</p>
+            <a th:href="@{/booking}" class="btn">Book Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">💍</div>
+            <h3>Engagement Decoration</h3>
+            <p>Elegant engagement stage design, floral decoration, LED backdrop and premium decor setups.</p>
+            <a th:href="@{/booking}" class="btn">Book Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">👰</div>
+            <h3>Wedding Decoration</h3>
+            <p>Complete wedding planning with mandap decoration, flower arrangements, entrance design and lighting effects.</p>
+            <a th:href="@{/booking}" class="btn">Book Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🎊</div>
+            <h3>Anniversary Celebration</h3>
+            <p>Romantic and stylish anniversary decorations with customized themes and premium arrangements.</p>
+            <a th:href="@{/booking}" class="btn">Book Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🚗</div>
+            <h3>Car Decoration</h3>
+            <p>Wedding car decoration with fresh flowers, ribbons and elegant styling for your special day.</p>
+            <a th:href="@{/booking}" class="btn">Book Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🌸</div>
+            <h3>Flower Decoration</h3>
+            <p>Premium flower decorations for all types of events with creative and customized floral designs.</p>
+            <a th:href="@{/booking}" class="btn">Book Now</a>
+        </div>
+
+    </div>
+
+</section>
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+/* SECTION */
+.services-section{
+    width:90%;
+    max-width:1200px;
+    margin:50px auto;
+}
+
+.services-section h2{
+    text-align:center;
+    margin-bottom:40px;
+    color:#b30000;
+    font-size:28px;
+}
+
+/* GRID */
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:25px;
+}
+
+/* CARD */
+.service-card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.service-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.service-card h3{
+    margin-bottom:15px;
+    color:#b30000;
+}
+
+.service-card p{
+    font-size:14px;
+    line-height:1.6;
+    color:#444;
+}
+
+/* ICON STYLE */
+.service-icon{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+/* CTA BUTTON */
+.btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:8px 20px;
+    background:#b30000;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+    font-size:14px;
+}
+
+.btn:hover{
+    background:#800000;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+
+    .header{
+        padding:20px;
+    }
+
+    .services-section h2{
+        font-size:22px;
+    }
+
+}
+
+</style>
+</div>
+</body>
+</html>
